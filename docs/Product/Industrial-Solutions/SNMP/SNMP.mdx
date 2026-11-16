@@ -14,6 +14,8 @@ description: Embedded Ethernet module that adds SNMP management to your equipmen
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import AdvantageCarousel from '@site/src/components/AdvantageCarousel';
+import UseCaseCards from '@site/src/components/UseCaseCards';
 
 # EOE-W55RP20 SNMP Module
 
@@ -37,36 +39,80 @@ The host MCU only exchanges AT commands over UART. SNMP processing, SNMPv3 authe
 - Firmware update over the web interface or UART, verified before installation
 - Diagnostics, watchdog, and factory reset by AT command, web interface or pin
 
-## Supported Hardware
+---
 
-This firmware (1.2.0) runs on the following W55RP20-based hardware. **To purchase, contact [direct@wiznet.io](mailto:direct@wiznet.io).**
+## Why EOE-W55RP20 SNMP
 
-<table style={{display: 'table', width: '100%', tableLayout: 'fixed'}}>
-  <colgroup>
-    <col style={{width: '33.33%'}} />
-    <col style={{width: '33.33%'}} />
-    <col style={{width: '33.33%'}} />
-  </colgroup>
-  <thead>
-    <tr>
-      <th style={{textAlign: 'center'}}><a href="/Product/Modules/Serial-to-Ethernet-Module/WIZ-IP20">WIZ-IP20</a></th>
-      <th style={{textAlign: 'center'}}><a href="/Product/Modules/Serial-to-Ethernet-Module/W232N">W232N</a></th>
-      <th style={{textAlign: 'center'}}><a href="/Product/Modules/EOE/EOE-W55RP20">EOE-W55RP20</a></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style={{textAlign: 'center'}}><img src="/img/products/EOE-ioNIC/snmp/wiz-ip20.jpg" alt="WIZ-IP20" style={{width: '100%', height: '140px', objectFit: 'contain'}} /></td>
-      <td style={{textAlign: 'center'}}><img src="/img/products/EOE-ioNIC/snmp/w232n.jpg" alt="W232N" style={{width: '100%', height: '140px', objectFit: 'contain'}} /></td>
-      <td style={{textAlign: 'center'}}><img src="/img/products/EOE-ioNIC/snmp/eoe-w55rp20.jpg" alt="EOE-W55RP20" style={{width: '100%', height: '140px', objectFit: 'contain'}} /></td>
-    </tr>
-    <tr>
-      <td style={{textAlign: 'center'}}><strong>Mag Jack module</strong><br />3.3 V TTL UART</td>
-      <td style={{textAlign: 'center'}}><strong>DIN-rail converter</strong><br />RS-232 (D-SUB9)</td>
-      <td style={{textAlign: 'center'}}><strong>Castellated module</strong><br />3.3 V TTL UART</td>
-    </tr>
-  </tbody>
-</table>
+### When to Use
+
+<UseCaseCards
+  items={[
+    {
+      icon: '/img/products/EOE-ioNIC/snmp/use-1-nms.svg',
+      title: 'Existing equipment → NMS',
+      text: 'You need to connect existing equipment to an NMS (network management system)',
+    },
+    {
+      icon: '/img/products/EOE-ioNIC/snmp/use-2-snmpv3.svg',
+      title: 'SNMPv3 built in',
+      text: 'You need SNMPv3 authentication and encryption but would rather not implement it',
+    },
+    {
+      icon: '/img/products/EOE-ioNIC/snmp/use-3-small-mcu.svg',
+      title: 'A small host MCU',
+      text: 'The host MCU has no room for an SNMP or TCP/IP stack',
+    },
+    {
+      icon: '/img/products/EOE-ioNIC/snmp/use-4-faster.svg',
+      title: 'Faster development',
+      text: 'You want to shorten the time spent on Ethernet hardware design and protocol testing',
+    },
+  ]}
+/>
+
+### Advantages
+
+<AdvantageCarousel
+  label="Advantages"
+  items={[
+    {
+      img: "/img/products/EOE-ioNIC/snmp/adv-1-lighter.svg",
+      alt: "Without the module, your MCU carries the SNMP agent, SNMPv3 security, the TCP/IP stack and the Ethernet driver. With the module, it only sends a value over UART (AT+OBJVAL=1,253) and an SNMP manager reads 253.",
+      title: "A lighter host MCU",
+      text: "The module handles SNMP and TCP/IP; the host only exchanges values over UART. Even a small MCU can become an SNMP-managed device.",
+    },
+    {
+      img: "/img/products/EOE-ioNIC/snmp/adv-2-security.svg",
+      alt: "SHA-256 and SHA-1 authentication and AES-128 encryption are supported; MD5 and DES are refused, never answered with a weaker algorithm; passwords are turned into localized keys and the plaintext is wiped.",
+      title: "No compromise on security",
+      text: "SNMPv3 SHA-256 authentication and AES-128 encryption are supported. A request for an unsupported algorithm is rejected, never answered with a weaker one. Passwords are not stored on the module.",
+    },
+    {
+      img: "/img/products/EOE-ioNIC/snmp/adv-3-stable.svg",
+      alt: "Inside the W55RP20, the RP2040 is busy with SNMP requests, the web interface, a CSV upload and a flash write, while the W5500 keeps handling connections, retransmission and buffering in hardware, so traffic keeps flowing",
+      title: "Stable connections",
+      text: "TCP/IP is handled by the W5500 chip, not by software. Connection management, retransmission and buffering happen inside the chip, so communication continues while the firmware is busy with other work.",
+    },
+    {
+      img: "/img/products/EOE-ioNIC/snmp/adv-4-update.svg",
+      alt: "New firmware is verified, staged and installed at the next boot; a damaged or wrong file is refused and the running firmware stays",
+      title: "Updates that fail safely",
+      text: "New firmware is verified, held in a staging area and installed at the next boot. If the transfer is interrupted or the file is damaged, the running firmware stays in place, and firmware for another product is refused.",
+    },
+    {
+      img: "/img/products/EOE-ioNIC/snmp/adv-5-defaults.svg",
+      alt: "Out of the box the module answers SNMPv3 only; SNMPv1 and v2c requests get no answer, and the web interface is off",
+      title: "Safe factory defaults",
+      text: "Out of the box the module answers SNMPv3 only, and the web interface is disabled.",
+    },
+    {
+      img: "/img/products/EOE-ioNIC/snmp/adv-6-identity.svg",
+      alt: "AT+SYSOBJID replaces the factory sysObjectID 1.3.6.1.4.1.52942 with your enterprise OID; the enterprise number of the object OID range is set at the factory on request; each module has a unique MAC address",
+      title: "Your product's identity",
+      text: "The vendor identifier a manager reads (sysObjectID) and the OID range where objects are placed can be set to the end-product manufacturer's values. Each module has a unique MAC address written at the factory.",
+    },
+  ]}
+/>
 
 ---
 
@@ -162,25 +208,36 @@ relay state or a device name.
 
 ---
 
-## Why EOE-W55RP20 SNMP
+## Supported Hardware
 
-### When to Use
+This firmware (1.2.0) runs on the following W55RP20-based hardware. **To purchase, contact [direct@wiznet.io](mailto:direct@wiznet.io).**
 
-- You need to connect existing equipment to an NMS (network management system)
-- You need SNMPv3 authentication and encryption but would rather not implement it
-- The host MCU has no room for an SNMP or TCP/IP stack
-- You want to shorten the time spent on Ethernet hardware design and protocol testing
-
-### Advantages
-
-| Advantage | Description |
-|---|---|
-| **Stable connections** | TCP/IP is handled by the W5500 chip, not by software. Connection management, retransmission and buffering happen inside the chip, so communication continues while the firmware is busy with other work. |
-| **A lighter host MCU** | The module handles SNMP and TCP/IP; the host only exchanges values over UART. Even a small MCU can become an SNMP-managed device. |
-| **No compromise on security** | SNMPv3 SHA-256 authentication and AES-128 encryption are supported. A request for an unsupported algorithm is rejected, never answered with a weaker one. Passwords are not stored on the module. |
-| **Safe factory defaults** | Out of the box the module answers SNMPv3 only, and the web interface is disabled. |
-| **Updates that fail safely** | New firmware is verified, held in a staging area and installed at the next boot. If the transfer is interrupted or the file is damaged, the running firmware stays in place, and firmware for another product is refused. |
-| **Your product's identity** | The vendor identifier a manager reads (sysObjectID) and the OID range where objects are placed can be set to the end-product manufacturer's values. Each module has a unique MAC address written at the factory. |
+<table style={{display: 'table', width: '100%', tableLayout: 'fixed'}}>
+  <colgroup>
+    <col style={{width: '33.33%'}} />
+    <col style={{width: '33.33%'}} />
+    <col style={{width: '33.33%'}} />
+  </colgroup>
+  <thead>
+    <tr>
+      <th style={{textAlign: 'center'}}><a href="/Product/Modules/Serial-to-Ethernet-Module/WIZ-IP20">WIZ-IP20</a></th>
+      <th style={{textAlign: 'center'}}><a href="/Product/Modules/Serial-to-Ethernet-Module/W232N">W232N</a></th>
+      <th style={{textAlign: 'center'}}><a href="/Product/Modules/EOE/EOE-W55RP20">EOE-W55RP20</a></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style={{textAlign: 'center'}}><img src="/img/products/EOE-ioNIC/snmp/wiz-ip20.jpg" alt="WIZ-IP20" style={{width: '100%', height: '140px', objectFit: 'contain'}} /></td>
+      <td style={{textAlign: 'center'}}><img src="/img/products/EOE-ioNIC/snmp/w232n.jpg" alt="W232N" style={{width: '100%', height: '140px', objectFit: 'contain'}} /></td>
+      <td style={{textAlign: 'center'}}><img src="/img/products/EOE-ioNIC/snmp/eoe-w55rp20.jpg" alt="EOE-W55RP20" style={{width: '100%', height: '140px', objectFit: 'contain'}} /></td>
+    </tr>
+    <tr>
+      <td style={{textAlign: 'center'}}><strong>Mag Jack module</strong><br />3.3 V TTL UART</td>
+      <td style={{textAlign: 'center'}}><strong>DIN-rail converter</strong><br />RS-232 (D-SUB9)</td>
+      <td style={{textAlign: 'center'}}><strong>Castellated module</strong><br />3.3 V TTL UART</td>
+    </tr>
+  </tbody>
+</table>
 
 ---
 
@@ -218,14 +275,14 @@ This section provides step-by-step guides for connecting the module, setting up 
 
 ## Hardware Connections
 
-| Signal | EOE-W55RP20 | WIZ-IP20 | W232N | Direction | Description |
+| Signal | EOE-W55RP20 | WIZ-IP20 | W232N | I/O | Description |
 |---|---|---|---|---|---|
-| AT command port | GP4 (TX) · GP5 (RX) | P5 (TXD) · P3 (RXD) | DB9 3 (TXD) · 2 (RXD) | out · in | 115200 8N1 by default, no flow control |
-| AT port flow control | GP6 (CTS) · GP7 (RTS) | P6 (CTS) · P10 (RTS) | DB9 8 (CTS) · 7 (RTS) | in · out | Connect only if flow control is used |
-| Handshake | GP8 (DTR) · GP9 (DSR) | None | DB9 4 (DTR) · 6 (DSR) | in · out | DSR high means the module is ready for commands |
-| Status outputs | GP10 · GP11 | P13 (LINKLED) · None | LINK · TCP LEDs | out | Ethernet link · TCP connection present |
-| Factory reset input | FACT RSTn (GP18) | None | Switch inside the case | in | Internal pull-up. Hold low for 5 s or more to reset |
-| Debug console | GP0 (TX) · GP1 (RX) | None | None | out · in | 921600 8N1, separate from the AT port |
+| AT command port | GP4 (TX) · GP5 (RX) | P5 (TXD) · P3 (RXD) | DB9 3 (TXD) · 2 (RXD) | O · I | 115200 8N1 by default, no flow control |
+| AT port flow control | GP6 (CTS) · GP7 (RTS) | P6 (CTS) · P10 (RTS) | DB9 8 (CTS) · 7 (RTS) | I · O | Connect only if flow control is used |
+| Handshake | GP8 (DTR) · GP9 (DSR) | None | DB9 4 (DTR) · 6 (DSR) | I · O | DSR high means the module is ready for commands |
+| Status outputs | GP10 · GP11 | P13 (LINKLED) · None | LINK · TCP LEDs | O | Ethernet link · TCP connection present |
+| Factory reset input | FACT RSTn (GP18) | None | Switch inside the case | I | Internal pull-up. Hold low for 5 s or more to reset |
+| Debug console | GP0 (TX) · GP1 (RX) | None | None | O · I | 921600 8N1, separate from the AT port |
 
 - The W232N's DB9 is at RS-232 level. The EOE-W55RP20 and WIZ-IP20 pins are 3.3 V TTL.
 - The WIZ-IP20's P13 (LINKLED) and P1 (ACTLED) are the link and activity LED signals driven
