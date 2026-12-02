@@ -16,7 +16,7 @@
 <link rel="search" type="application/opensearchdescription+xml" title="WIZnet Document System" href="/opensearch.xml">
 <link rel="preconnect" href="https://cdn.channel.io">
 <script>!function(){var n=window;if(n.ChannelIO)return(window.console.error||window.console.log||function(){})("ChannelIO script included twice.");var e=function(){e.c(arguments)};function t(){if(!n.ChannelIOInitialized){n.ChannelIOInitialized=!0;var e=document.createElement("script");e.type="text/javascript",e.async=!0,e.src="https://cdn.channel.io/plugin/ch-plugin-web.js",e.charset="UTF-8";var t=document.getElementsByTagName("script")[0];t.parentNode.insertBefore(e,t)}}e.q=[],e.c=function(n){e.q.push(n)},n.ChannelIO=e,"complete"===document.readyState?t():window.attachEvent?window.attachEvent("onload",t):(window.addEventListener("DOMContentLoaded",t,!1),window.addEventListener("load",t,!1))}(),ChannelIO("boot",{pluginKey:"cb95c060-ab4c-45ec-bbe8-fe40a1ea3aec"})</script><link rel="stylesheet" href="/assets/css/styles.078d59a4.css">
-<script src="/assets/js/runtime~main.609e0f50.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.318131ed.js" defer="defer"></script>
 <script src="/assets/js/main.e552c260.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -103,13 +103,21 @@
 </ul>
 </li>
 </ul>
-<p><em>Image to be added</em></p>
+<table><thead><tr><th></th></tr></thead><tbody><tr><td><img decoding="async" loading="lazy" src="/assets/images/wiz505sr-rp-step1-plug-in-71d8a9b0fec4a010ed68484cc7b22c55.png" width="2140" height="1120" class="img_ev3q"></td></tr><tr><td>Figure: <strong>Step 1 - Plug in</strong></td></tr></tbody></table>
+<h5 class="anchor anchorWithHideOnScrollNavbar_WYt5" id="without-the-evb-ttl">Without the EVB (TTL)<a href="#without-the-evb-ttl" class="hash-link" aria-label="Direct link to Without the EVB (TTL)" title="Direct link to Without the EVB (TTL)">​</a></h5>
+<p>The module&#x27;s own serial interface is <strong>UART (LVTTL 3.3V)</strong> on the <strong>J2</strong> header. The RS-232 level conversion and the DB9 connector belong to the WIZ500/505SR-RP-EVB, so if you use the WIZ505SR-RP on its own, connect a USB-to-TTL converter to J2 instead of the DB9 cable and supply power on the same header.</p>
+<ul>
+<li>3.3V power source: <strong>J2 pin 2</strong> and <strong>pin 4</strong></li>
+<li>TTL serial: <strong>J2 pin 7</strong> (UART1 TX), <strong>pin 3</strong> (UART1 RX), <strong>pin 11</strong> or <strong>pin 12</strong> (GND)</li>
+<li>Ethernet cable: the module&#x27;s own RJ-45 connector</li>
+</ul>
+<table><thead><tr><th></th></tr></thead><tbody><tr><td><img decoding="async" loading="lazy" src="/assets/images/wiz505sr-rp-ttl-connection-109f653a9c65c0745526bed706dcca55.png" width="2000" height="920" class="img_ev3q"></td></tr><tr><td>Figure: <strong>WIZ505SR-RP without the EVB (TTL)</strong></td></tr></tbody></table>
 <h4 class="anchor anchorWithHideOnScrollNavbar_WYt5" id="step-2-power-on">Step 2: Power on<a href="#step-2-power-on" class="hash-link" aria-label="Direct link to Step 2: Power on" title="Direct link to Step 2: Power on">​</a></h4>
 <p>Connect the 5V power adaptor or USB cable to the evaluation board and turn on the power switch.</p>
 <ul>
 <li>The power LED will turn red once the evaluation board is on.</li>
 </ul>
-<p><em>Image to be added</em></p>
+<table><thead><tr><th></th></tr></thead><tbody><tr><td><img decoding="async" loading="lazy" src="/assets/images/wiz505sr-rp-step2-power-on-606915b1f0e7f39ba91e929a9d8bf827.png" width="2140" height="1120" class="img_ev3q"></td></tr><tr><td>Figure: <strong>Step 2 - Power on</strong></td></tr></tbody></table>
 <h4 class="anchor anchorWithHideOnScrollNavbar_WYt5" id="step-3-search">Step 3: Search<a href="#step-3-search" class="hash-link" aria-label="Direct link to Step 3: Search" title="Direct link to Step 3: Search">​</a></h4>
 <p>Open the configuration tool and click the search button. If the board is turned on and connected to the same network, the MAC address or settings of the WIZ505SR-RP module can be checked using the configuration tool.</p>
 <table><thead><tr><th></th></tr></thead><tbody><tr><td><img decoding="async" loading="lazy" src="/assets/images/configuration_tool_for_wiz5xxsr-rp-31f4b0c49d1926c7d369073ba0dd906c.png" width="834" height="722" class="img_ev3q"></td></tr><tr><td>Figure: <strong>WIZnet Configuration Tool</strong></td></tr></tbody></table>
