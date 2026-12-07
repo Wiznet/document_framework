@@ -78,7 +78,6 @@ slug: /
 
   * [WizFi250](./Modules/Wi-Fi-Module/WizFi250/WizFi250.md)
   * [WizFi310](./Modules/Wi-Fi-Module/WizFi310/WizFi310.md)
-  * [WizFi360](./Modules/Wi-Fi-Module/WizFi360/WizFi360.mdx) **(Discontinued)**
   * [WizFi630S](./Modules/Wi-Fi-Module/WizFi630S/WizFi630S.mdx)
   * [WizFi630A](./Modules/Wi-Fi-Module/WizFi630A/WizFi630A.md)
 

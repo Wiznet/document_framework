@@ -16,7 +16,6 @@ Click on the product name for a detailed description of each product.
 * [W6100-EVB-Pico](Product/Chip/Ethernet/W6100/W6100-EVB-Pico.md)
 * [W5500-EVB-Pico](Product/Chip/Ethernet/W5500/w5500-evb-pico.md)
 * [W5100S-EVB-Pico](Product/Chip/Ethernet/W5100S/w5100s-evb-pico.md)
-* [WizFi360-EVB-Pico](Product/Chip/Chip_Related_modules/WizFi360-EVB-Pico.md) **(Discontinued)**
 
 ### HAT
 
