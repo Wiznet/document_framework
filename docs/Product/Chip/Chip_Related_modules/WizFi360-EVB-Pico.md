@@ -10,12 +10,12 @@ keywords:
 description: WizFi360-EVB-Pico made for prototyping and testing Wifi capabilities on RP2040
 ---
 
-:::warning
-**We’ve Moved On!**
+:::caution
 
-This product has been discontinued as part of our ongoing commitment to innovation.
+**WizFi360-EVB-Pico has been discontinued and is not recommended for new designs.**
 
-You can still access resources below.
+Product documentation and resources remain available below.
+
 :::
 
 ## Overview

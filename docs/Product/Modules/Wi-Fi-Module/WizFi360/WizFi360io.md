@@ -4,12 +4,12 @@ title: WizFi360io
 date: 2020-05-13
 ---
 
-:::warning
-**We’ve Moved On!**
+:::caution
 
-This product has been discontinued as part of our ongoing commitment to innovation.
+**WizFi360io has been discontinued and is not recommended for new designs.**
 
-You can still access resources below.
+Product documentation and resources remain available below.
+
 :::
 
 ## Overview
