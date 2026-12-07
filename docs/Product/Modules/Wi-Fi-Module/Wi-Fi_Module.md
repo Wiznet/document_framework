@@ -15,14 +15,6 @@ to any 8/16/32-bit microcontroller via simple AT commands.
 
 ## Product Family
 
-:::caution
-
-Please note that **WizFi360 and its evaluation boards** are discontinued.
-
-We do not recommend using them in new designs.
-
-:::
-
 <!--
   - [WizFi360](WizFi360/wizfi360): Single band 2.4GHz
     802.11b/g/n, low cost solution 

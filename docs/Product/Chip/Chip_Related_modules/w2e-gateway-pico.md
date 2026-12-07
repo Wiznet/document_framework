@@ -4,14 +4,6 @@ title: W2E-Gateway-Pico (Preliminary)
 date: 2022-02-18
 ---
 
-:::caution
-
-**W2E-Gateway-Pico has been discontinued and is not recommended for new designs.**
-
-Product documentation and resources remain available below.
-
-:::
-
 ## Overview
 
 W2E-Gateway-Pico is an evaluation board based on Raspberry Pi RP2040; it supports both wired and wireless connection by using WizFi360 and W5100S - with the ability to connect to the Cloud easily through wired or wireless and can be used for prototyping IoT solutions.

@@ -4,12 +4,12 @@ title: WizFi360-EVB-Mini
 date: 2020-05-13
 ---
 
-:::caution
+:::warning
+**We’ve Moved On!**
 
-**WizFi360-EVB-Mini has been discontinued and is not recommended for new designs.**
+This product has been discontinued as part of our ongoing commitment to innovation.
 
-Product documentation and resources remain available below.
-
+You can still access resources below.
 :::
 
 ![WizFi360-EVB-Mini](/img/products/wizfi360/board/wizfi360-evb-mini/wizfi360-mini3.png)
