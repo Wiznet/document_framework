@@ -16,7 +16,7 @@ date: 2020-04-08
 |          | Signal         | TXD, RXD, GND |
 |          | Parameters     | 1. Parity: None, Odd, Even <br></br> 2. Data bits: 7, 8 bit <br></br> 3. Flow control: None |
 |          | Baud Rate Speed| 1200 bps to 1,152,000 bps |
-| Dimension| L x W x H      | **WIZ-IP32**: 32.5mm x 16.5mm x 13.70mm|
+| Dimension| L x W x H      | **WIZ-IP32**: 32.5mm x 16.5mm x 17.3mm|
 | Connector type |          | **WIZ-IP32**: 2.54mm Pitch 16 Pin-header|
 | Input Voltage |           | **WIZ-IP32**: DC 3.3V |
 | Temperature |             | -40℃ ~ 85℃ (Operation), <br></br> -50℃ ~ 95℃, 5 ~ 95% (Storage range) |
