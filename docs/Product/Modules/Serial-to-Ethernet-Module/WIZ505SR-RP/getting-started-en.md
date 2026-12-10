@@ -153,7 +153,23 @@ Connect the WIZ505SR-RP module to evaluation board WIZ500/505SR-RP-EVB and also 
 - Optional: USB type B cable (for debug message)
   - Used to connect the evaluation board’s USB connector and the PC’s USB connector.
 
-*Image to be added*
+|                                                                         |
+| ----------------------------------------------------------------------- |
+| ![](/img/products/s2e_module/wiz505sr-rp/wiz505sr-rp-step1-plug-in.png) |
+| Figure: **Step 1 - Plug in**                                            |
+
+##### Without the EVB (TTL)
+
+The module's own serial interface is **UART (LVTTL 3.3V)** on the **J2** header. The RS-232 level conversion and the DB9 connector belong to the WIZ500/505SR-RP-EVB, so if you use the WIZ505SR-RP on its own, connect a USB-to-TTL converter to J2 instead of the DB9 cable and supply power on the same header.
+
+- 3.3V power source: **J2 pin 2** and **pin 4**
+- TTL serial: **J2 pin 7** (UART1 TX), **pin 3** (UART1 RX), **pin 11** or **pin 12** (GND)
+- Ethernet cable: the module's own RJ-45 connector
+
+|                                                                            |
+| -------------------------------------------------------------------------- |
+| ![](/img/products/s2e_module/wiz505sr-rp/wiz505sr-rp-ttl-connection.png) |
+| Figure: **WIZ505SR-RP without the EVB (TTL)**                              |
 
 #### Step 2: Power on
 
@@ -161,7 +177,10 @@ Connect the 5V power adaptor or USB cable to the evaluation board and turn on th
 
 - The power LED will turn red once the evaluation board is on.
 
-*Image to be added*
+|                                                                           |
+| ------------------------------------------------------------------------- |
+| ![](/img/products/s2e_module/wiz505sr-rp/wiz505sr-rp-step2-power-on.png) |
+| Figure: **Step 2 - Power on**                                             |
 
 #### Step 3: Search
 

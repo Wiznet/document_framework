@@ -1,0 +1,66 @@
+name: Restore WizFi360 discontinued notices
+
+on:
+  schedule:
+    # January 4 at 09:00 KST (00:00 UTC).
+    - cron: '0 0 4 1 *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify scheduled date
+        shell: bash
+        run: |
+          if [ "$(date -u +%F)" != "2027-01-04" ]; then
+            echo "This one-time workflow is only valid on 2027-01-04 UTC."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+
+      - name: Restore notices and listings
+        shell: bash
+        run: |
+          patch="$RUNNER_TEMP/wizfi360-restore.patch"
+          base64 --decode .github/wizfi360-2027-restore.patch.b64 > "$patch"
+          if git apply --check "$patch"; then
+            git apply "$patch"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -- docs/Product/Chip/Chip_Related_modules/WizFi360-EVB-Pico.md docs/Product/Chip/Chip_Related_modules/rp2040-based.md docs/Product/Chip/Chip_Related_modules/w2e-gateway-pico.md docs/Product/Modules/Wi-Fi-Module/Wi-Fi_Module.md docs/Product/Modules/Wi-Fi-Module/WizFi360/WizFi360-EVB-Mini.md docs/Product/Modules/Wi-Fi-Module/WizFi360/WizFi360-EVB-Shield.mdx docs/Product/Modules/Wi-Fi-Module/WizFi360/WizFi360.mdx docs/Product/Modules/Wi-Fi-Module/WizFi360/WizFi360io.md docs/Product/Products.md
+            git commit -m "docs: restore WizFi360 discontinued notices"
+            git push origin HEAD:master
+          elif git apply --reverse --check "$patch"; then
+            echo "Notices already restored; continue to deployment."
+          else
+            echo "Source files changed; the restore patch needs manual review."
+            exit 1
+          fi
+
+      - uses: actions/setup-node@v3
+        with:
+          node-version: 18
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build website
+        run: npm run build
+
+      # A push made by GITHUB_TOKEN does not start the existing push workflow.
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./build
+          user_name: github-actions[bot]
+          user_email: 41898282+github-actions[bot]@users.noreply.github.com

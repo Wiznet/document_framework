@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title>Safe factory defaults: out of the box the module answers SNMPv3 only; SNMPv1 and v2c requests get no answer, and the web interface is off</title>
+  <defs>
+    <marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1a8870"/>
+    </marker>
+  </defs>
+  <rect width="720" height="360" fill="#ffffff"/>
+
+  <!-- The module out of the box -->
+  <rect x="36" y="36" width="320" height="288" rx="14" fill="#e9f9f5" stroke="#25c2a0" stroke-width="2.5"/>
+  <text x="196" y="72" text-anchor="middle" font-size="18" font-weight="700" fill="#1a8870">Out of the box</text>
+
+  <rect x="60" y="92" width="272" height="60" rx="10" fill="#ffffff" stroke="#25c2a0" stroke-width="1.5"/>
+  <text x="80" y="128" font-size="16" font-weight="700" fill="#1f2933">SNMPv3</text>
+  <text x="250" y="127" text-anchor="end" font-size="13" font-weight="700" fill="#1a8870">ON</text>
+  <rect x="262" y="110" width="48" height="24" rx="12" fill="#25c2a0"/>
+  <circle cx="298" cy="122" r="9" fill="#ffffff"/>
+
+  <rect x="60" y="164" width="272" height="60" rx="10" fill="#ffffff" stroke="#cdd5dd" stroke-width="1.5"/>
+  <text x="80" y="200" font-size="16" font-weight="700" fill="#1f2933">SNMPv1 · v2c</text>
+  <text x="250" y="199" text-anchor="end" font-size="13" font-weight="700" fill="#52606d">OFF</text>
+  <rect x="262" y="182" width="48" height="24" rx="12" fill="#cdd5dd"/>
+  <circle cx="274" cy="194" r="9" fill="#ffffff" stroke="#b8c2cc" stroke-width="1.5"/>
+
+  <rect x="60" y="236" width="272" height="60" rx="10" fill="#ffffff" stroke="#cdd5dd" stroke-width="1.5"/>
+  <text x="80" y="272" font-size="16" font-weight="700" fill="#1f2933">Web interface</text>
+  <text x="250" y="271" text-anchor="end" font-size="13" font-weight="700" fill="#52606d">OFF</text>
+  <rect x="262" y="254" width="48" height="24" rx="12" fill="#cdd5dd"/>
+  <circle cx="274" cy="266" r="9" fill="#ffffff" stroke="#b8c2cc" stroke-width="1.5"/>
+
+  <!-- SNMPv3 is answered -->
+  <line x1="356" y1="122" x2="490" y2="122" stroke="#1a8870" stroke-width="2.5" marker-end="url(#a5)"/>
+  <text x="423" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#1a8870">answered</text>
+
+  <!-- v1 / v2c get no answer -->
+  <line x1="356" y1="194" x2="490" y2="194" stroke="#cdd5dd" stroke-width="2" stroke-dasharray="6 6"/>
+  <circle cx="423" cy="194" r="14" fill="#ffffff" stroke="#e5484d" stroke-width="2.5"/>
+  <line x1="413" y1="204" x2="433" y2="184" stroke="#e5484d" stroke-width="2.5"/>
+  <text x="423" y="228" text-anchor="middle" font-size="13" fill="#b42318">no answer</text>
+
+  <!-- SNMP manager -->
+  <rect x="496" y="92" width="190" height="132" rx="12" fill="#f6f8fa" stroke="#cdd5dd" stroke-width="1.5"/>
+  <rect x="565" y="110" width="52" height="34" rx="3" fill="#ffffff" stroke="#52606d" stroke-width="2"/>
+  <polyline points="573,136 583,128 591,132 601,120 609,124" fill="none" stroke="#25c2a0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M591 144v8M579 152h24" stroke="#52606d" stroke-width="2" stroke-linecap="round"/>
+  <text x="591" y="182" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2933">SNMP manager</text>
+  <text x="591" y="204" text-anchor="middle" font-size="13" fill="#52606d">no web server either</text>
+</svg>
