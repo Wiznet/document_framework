@@ -1355,6 +1355,20 @@ module.exports = {
 							},
 							{
 								type: 'category',
+								label: 'WIZ554SR',
+								link: {type: 'doc', id: 'Product/Modules/Serial-to-Ethernet-Module/WIZ554SR/wiz554sr'},
+								items: [
+									{
+										type: 'category',
+										label: 'Documentation',
+										items: [
+											'Product/Modules/Serial-to-Ethernet-Module/WIZ554SR/datasheet',
+										],
+									},
+								],
+							},
+							{
+								type: 'category',
 								label: 'WIZ550S2E',
 								link: {type: 'doc', id: 'Product/Modules/Serial-to-Ethernet-Module/WIZ550S2E/wiz550s2e'},
 								items: [
