@@ -21,3 +21,7 @@ yarn-error.log*
 
 # Cloudflare Tunnel
 cloudflared-windows-amd64.exe
+
+# Windows folder metadata
+desktop.ini
+Thumbs.db

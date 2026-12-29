@@ -14,7 +14,7 @@ description: WIZ554SR is a 4-port RS-232 serial to Ethernet module using the W55
 |----------------|---------------|---------------|
 | MCU (W55RP20)  | RP2040<br />ARM Cortex-M0+ Dual Core | 133Mhz maximum frequency<br />264KB on-chip SRAM<br />2MB flash (in package)<br />2 × UART, 2 × SPI controllers, 2 × I2C controllers, 16 × PWM channels<br />1 × USB 1.1 controller and PHY, with host and device support<br />8 × Programmable I/O (PIO) state machines for custom peripheral support |
 | :::            | W5500<br />Hardwired TCP/IP With MAC and PHY | Support Hardwired Internet protocols<br />TCP, UDP, ICMP, IPv4, ARP, IGMP, PPPoE<br />Support 8 independent SOCKETs simultaneously<br />Internal 32Kbytes Memory for TX/RX Buffers<br />10BaseT/100BaseTX Ethernet PHY Integrated |
-| Serial         | Interface     | RS232C × 4 (D-SUB9 Male)<br />UART (USB CDC) only for debug<br />SWD |
+| Serial         | Interface     | RS232C × 4 (D-SUB9 Male)<br />USB CDC (J6) and Debug UART TX (J7) only for debug<br />SWD (J5) |
 | :::            | Signal        | TXD, RXD, RTS/DTR, CTS/DSR, GND (per channel)<br />SWCLK, SWDIO |
 | :::            | Parameters    | Parity: None, Odd, Even<br />Data bits: 7, 8 bit<br />Stop bits: 1, 2 bit<br />Flow control: None, RTS / CTS, XON / XOFF |
 | :::            | Speed         | TBD           |
@@ -46,14 +46,14 @@ description: WIZ554SR is a 4-port RS-232 serial to Ethernet module using the W55
 </tr>
 <tr class="even">
 <td>2</td>
-<td>LD4</td>
+<td>LD6</td>
 <td>CH0 TCP_STATUS LED(Green)</td>
 <td>ON : Connect<br />
 OFF : Disconnect</td>
 </tr>
 <tr class="odd">
 <td>3</td>
-<td>LD6</td>
+<td>LD4</td>
 <td>CH1 TCP_STATUS LED(Green)</td>
 <td>ON : Connect<br />
 OFF : Disconnect</td>
@@ -67,17 +67,16 @@ OFF : Disconnect</td>
 </tr>
 <tr class="odd">
 <td>5</td>
-<td>LD2</td>
+<td>LD5</td>
 <td>CH3 TCP_STATUS LED(Green)</td>
 <td>ON : Connect<br />
 OFF : Disconnect</td>
 </tr>
 <tr class="even">
 <td>6</td>
-<td>LD5</td>
-<td>PHY_LINK LED(Green)</td>
-<td>ON : Link<br />
-OFF : Unlink</td>
+<td>LD2</td>
+<td>MCU_STATUS LED(Green)</td>
+<td>Driven by the W55RP20 `MCU_STATUS` output (GPIO19)</td>
 </tr>
 <tr class="odd">
 <td>7</td>
@@ -122,25 +121,26 @@ OFF : No link</td>
 | :::     | 66         | 1    | DATA1_UART_RX         | I   | RX pin for Data1 UART reception |
 | :::     | 67         | 2    | DATA1_UART_CTS_DSR    | I   | CTS or DSR pin for Data1 UART control, selected by configuration |
 | :::     | 68         | 3    | DATA1_UART_RTS_DTR    | O   | RTS or DTR pin for Data1 UART control, selected by configuration |
-| CH2     | 19         | 13   | DATA2_UART_TX         | O   | TX pin for Data2 UART transmission (PIO) |
-| :::     | 20         | 14   | DATA2_UART_RX         | I   | RX pin for Data2 UART reception (PIO) |
-| :::     | 14         | 8    | DATA2_UART_CTS_DSR    | I   | CTS or DSR pin for Data2 UART control (PIO), selected by configuration |
-| :::     | 21         | 15   | DATA2_UART_RTS_DTR    | O   | RTS or DTR pin for Data2 UART control (PIO), selected by configuration |
+| CH2     | 14         | 8    | DATA2_UART_TX         | O   | TX pin for Data2 UART transmission (PIO) |
+| :::     | 15         | 9    | DATA2_UART_RX         | I   | RX pin for Data2 UART reception (PIO) |
+| :::     | 16         | 10   | DATA2_UART_CTS_DSR    | I   | CTS or DSR pin for Data2 UART control (PIO), selected by configuration |
+| :::     | 17         | 11   | DATA2_UART_RTS_DTR    | O   | RTS or DTR pin for Data2 UART control (PIO), selected by configuration |
 | CH3     | 18         | 12   | DATA3_UART_TX         | O   | TX pin for Data3 UART transmission (PIO) |
-| :::     | 47         | 27   | DATA3_UART_RX         | I   | RX pin for Data3 UART reception (PIO) |
-| :::     | 15         | 9    | DATA3_UART_CTS_DSR    | I   | CTS or DSR pin for Data3 UART control (PIO), selected by configuration |
-| :::     | 48         | 28   | DATA3_UART_RTS_DTR    | O   | RTS or DTR pin for Data3 UART control (PIO), selected by configuration |
+| :::     | 19         | 13   | DATA3_UART_RX         | I   | RX pin for Data3 UART reception (PIO) |
+| :::     | 20         | 14   | DATA3_UART_CTS_DSR    | I   | CTS or DSR pin for Data3 UART control (PIO), selected by configuration |
+| :::     | 21         | 15   | DATA3_UART_RTS_DTR    | O   | RTS or DTR pin for Data3 UART control (PIO), selected by configuration |
 
 ### Status and Setting Pins
 
 | Pin Number | GPIO | Signal              | I/O | Description |
 |-----------:|-----:|---------------------|:---:|-------------|
-| 17         | 11   | DATA0_STATUS_TCP    | O   | Output High when the Data0 TCP connection is active (LD4) |
-| 46         | 26   | DATA1_STATUS_TCP    | O   | Output High when the Data1 TCP connection is active (LD6) |
-| 16         | 10   | DATA2_STATUS_TCP    | O   | Output High when the Data2 TCP connection is active (LD3) |
-| 41         | 19   | DATA3_STATUS_TCP    | O   | Output High when the Data3 TCP connection is active (LD2) |
-| 49         | 29   | STATUS_PHYLINK      | O   | Output High when the PHY link is established (LD5) |
-| 40         | 18   | FAC_RSTn            | I   | Factory reset (Active Low), 4.7kΩ pull-up<br />Holding Low for more than 5 seconds triggers a factory reset (SW3) |
+| 46         | 26   | DATA0_STATUS_TCP    | O   | Output High when the Data0 TCP connection is active (LD6) |
+| 47         | 27   | DATA1_STATUS_TCP    | O   | Output High when the Data1 TCP connection is active (LD4) |
+| 48         | 28   | DATA2_STATUS_TCP    | O   | Output High when the Data2 TCP connection is active (LD3) |
+| 49         | 29   | DATA3_STATUS_TCP    | O   | Output High when the Data3 TCP connection is active (LD5) |
+| 41         | 19   | MCU_STATUS          | O   | MCU status output (LD2) |
+| 40         | 18   | DEBUG_UART_TX       | O   | Debug UART transmit output (J7) |
+| 30         | 16   | HW_TRIG             | I   | Hardware trigger (Active Low), 4.7kΩ pull-up (SW3) |
 | 63         | —    | BOOT0               | I   | RP2040 BOOTSEL (Active Low), 4.7kΩ pull-up<br />Low during power-on or reset enters USB boot mode (SW2) |
 | 29         | —    | NRST                | I   | Global reset `RUN` (Active Low), 4.7kΩ pull-up (SW1) |
 | 27 / 28    | —    | SWCLK / SWD         | I/O | Serial Wire Debug (J5) |
@@ -256,7 +256,7 @@ OFF : No link</td>
 ### 2Ø DC-JACK (P1)
 
 -   5V input
--   Reverse-polarity protection through a Schottky diode (D1, BAT60A)
+-   Reverse-polarity protection through a Schottky diode (D1, SS14)
 
 ### DB9M Serial Interface (J1, J2, J3, J4)
 
@@ -279,7 +279,7 @@ OFF : No link</td>
 -   DCD, RI: Not used
 -   The connector shell is connected to `CH_GND` (chassis ground).
 
-### 1x4 SWD (J5)
+### 1x5 SWD (J5)
 
 <table>
 <thead>
@@ -311,7 +311,13 @@ OFF : No link</td>
 </tr>
 <tr class="even">
 <td>4</td>
-<td>VCC</td>
+<td>NRST</td>
+<td>I</td>
+<td>Global reset (`RUN`)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>3V3</td>
 <td>P</td>
 <td>System Power (3.3V)</td>
 </tr>
@@ -339,26 +345,55 @@ OFF : No link</td>
 </tr>
 <tr class="even">
 <td>2</td>
-<td>USB_DM</td>
-<td>I/O</td>
-<td>USB D- signal for RP2040</td>
-</tr>
-<tr class="odd">
-<td>3</td>
 <td>USB_DP</td>
 <td>I/O</td>
 <td>USB D+ signal for RP2040</td>
 </tr>
+<tr class="odd">
+<td>3</td>
+<td>USB_DM</td>
+<td>I/O</td>
+<td>USB D- signal for RP2040</td>
+</tr>
 <tr class="even">
 <td>4</td>
-<td>VCC</td>
+<td>5V</td>
 <td>P</td>
-<td>System Power (3.3V)</td>
+<td>5V input, tied to the DC jack rail</td>
 </tr>
 </tbody>
 </table>
 
 -   The USB interface provides the USB CDC debug port and is used for firmware upload in BOOTSEL mode.
+
+### 1x2 Debug UART (J7)
+
+<table>
+<thead>
+<tr class="header">
+<th>Pin Number</th>
+<th>Signal</th>
+<th>I/O</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>GND</td>
+<td>P</td>
+<td>System Ground</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>DEBUG_UART_TX</td>
+<td>O</td>
+<td>Debug message output from the W55RP20 (GPIO18)</td>
+</tr>
+</tbody>
+</table>
+
+-   Transmit only. There is no receive line on this header.
 
 ------------------------------------------------------------------------
 
@@ -372,6 +407,6 @@ OFF : No link</td>
 
 -   Pressing SW2 and resetting (or powering on) will cause the RP2040 to enter USB Mass Storage Device mode through J6. This enables the W55RP20 to be reprogrammed.
 
-### Factory Reset Switch (SW3)
+### HW TRIG Switch (SW3)
 
--   Holding SW3 for more than 5 seconds will reset the WIZ554SR to the factory settings. The firmware itself is retained.
+-   SW3 drives the `HW_TRIG` input (GPIO16, Active Low, 4.7kΩ pull-up).
