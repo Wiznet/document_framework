@@ -30,7 +30,7 @@ date: 2026-02-04
     devices can be controlled via an Ethernet network - Internet.
 
  
-  - We also provide **[Customization Services](#customization-services)** such as change / add functions by customer request.
+  - We also provide **[Customization Services](https://docs.google.com/forms/d/e/1FAIpQLSeCPWT3H8xomuhpqjs4HJ1GzPzSn3e0yEKtTvW3RjVjMWpe1g/viewform)** such as change / add functions by customer request.
 
 ### TOP&BOTTOM
 
@@ -42,8 +42,8 @@ date: 2026-02-04
 ## Features
 
 **The following key features are included with the wizip20-io board.**
-  - 10/100Mbps Ethernet & Up to 921,600bps serial speed
-  - Easy to add Ethernet networking function through UART or SPI interface
+  - 10/100Mbps Ethernet & Up to 8Mbps serial speed (firmware v1.2.1 or later)
+  - Easy to add Ethernet networking function through UART interface
         of any device / MCU
   - Support **RS-232C** and **RS-422/485** if an external circuit is configured.
   - Support multiple protocols
@@ -51,7 +51,7 @@ date: 2026-02-04
     - TCP Client
     - SSL TCP Client
     - TCP Mixed
-    - Modbus RTU/ASCII (available only in TCP Server mode)
+    - Modbus RTU/ASCII (available only in TCP Server or UDP mode)
     - UDP (multicast supported)
     - MQTT Client
     - MQTTS Client
@@ -62,8 +62,7 @@ date: 2026-02-04
     - External device OTA
   - Support serial data packing
   - Support TCP connection password
-  - Configuration is possible via serial AT commands or via Configuration tool
-  - Separate Data UART and Debug UART port
+  - Configuration is possible via serial AT commands, Configuration tool or web page
   - Unique **MAC Address** (WIZnet OUI)
 
 ---
@@ -72,7 +71,7 @@ date: 2026-02-04
 <img src="/img/products/wiz-ip20/ip20-io/wizip20_io_pinout.png" width="400" />
 
 
-WIZ-IP20-IO pinout is directly connected to the GPIO of the W55RP20, which is compatible with RP2040 GPIO numbering. However, GPIO16, GPIO17, GPIO18, GPIO19, GPIO20, and GPIO21 are internally used for SPI communication with the embedded Ethernet controller to provide Ethernet functionality. Therefore, when the Ethernet function is enabled, these pins cannot be used for other purposes.
+The UART, USB, reset and power signals of the WIZ-IP20 module are connected to the pin headers of the WIZ-IP20-IO board.
 
 ### I/O Signals
 
@@ -90,14 +89,14 @@ WIZ-IP20-IO pinout is directly connected to the GPIO of the W55RP20, which is co
 | Pin No. | Signal  | I/O | Description                                                     |
 |:-------:|---------|:---:|-----------------------------------------------------------------|
 | J3-1    | GND     |  -  | Ground                                                          |
-| J3-2    | CTS     |  I  | UART CTS input to wizip20-io (Clear To Send)                   |
-| J3-3    | RTS     |  O  | UART RTS output from wizip20-io (Request To Send)              |
-| J3-4    | TXD     |  O  | UART TX output from wizip20-io (connect to RX of external MCU/device) |
-| J3-5    | RXD     |  I  | UART RX input to wizip20-io (connect to TX of external MCU/device)     |
-| J3-6    | USB_P   |  I/O| USB D+ signal (to on-board USB-UART or USB connector, depending on design) |
-| J3-7    | USB_N   |  I/O| USB D− signal                                                   |
-| J3-8    | GND     |  -  | Ground                                                          |
- 
+| J3-2    | 5V      |  -  | 5V power input                                                  |
+| J3-3    | CTS     |  I  | UART CTS input to wizip20-io (Clear To Send)                   |
+| J3-4    | RTS     |  O  | UART RTS output from wizip20-io (Request To Send)              |
+| J3-5    | TXD     |  O  | UART TX output from wizip20-io (connect to RX of external MCU/device) |
+| J3-6    | RXD     |  I  | UART RX input to wizip20-io (connect to TX of external MCU/device)     |
+| J3-7    | USB_P   |  I/O| USB D+ signal (for firmware upload)                             |
+| J3-8    | USB_N   |  I/O| USB D− signal (for firmware upload)                             |
+
 
 On-board 3.3V Power Supply
 
@@ -119,17 +118,17 @@ The 5V line is filtered and fed into U1, and the regulated 3.3V output (3V3) pow
 ---
 
 ## Manuals
-- [How to use Config-tool](https://docs.wiznet.io/Product/Chip/MCU/Pre-programmed-MCU/W55RP20-S2E/command-manual-en)
-- [How to use Web config](https://docs.wiznet.io/Product/Chip/MCU/Pre-programmed-MCU/W55RP20-S2E/Web_Config_Guide_EN)
-- [How to use AT CMD](https://docs.wiznet.io/Product/Chip/MCU/Pre-programmed-MCU/W55RP20-S2E/command-manual-en)
-- [How to connect MQTT](https://docs.wiznet.io/Product/Chip/MCU/Pre-programmed-MCU/W55RP20-S2E/mqtt-connection-guide-en)
-- [How to connet SSL](https://docs.wiznet.io/Product/Chip/MCU/Pre-programmed-MCU/W55RP20-S2E/ssl-connection-guide-en)
-- [How to connet Modbus](https://docs.wiznet.io/Product/Chip/MCU/Pre-programmed-MCU/W55RP20-S2E/modbus-connection-guide-en)
-- [How to upload/update FW](https://docs.wiznet.io/Product/Chip/MCU/Pre-programmed-MCU/W55RP20-S2E/firmware-update-guide-en)
-- [How to do factory reset](https://docs.wiznet.io/Product/Chip/MCU/Pre-programmed-MCU/W55RP20-S2E/factory-rst-guide-en)
-- [How to write MAC Address](https://docs.wiznet.io/Product/Chip/MCU/Pre-programmed-MCU/W55RP20-S2E/mac_address-write-guide-en)
-- [How to design hardware](https://docs.wiznet.io/Product/Chip/MCU/Pre-programmed-MCU/W55RP20-S2E/hw-design-guide-en)
-- [How to use SPI Mode](https://docs.wiznet.io/Product/Chip/MCU/Pre-programmed-MCU/W55RP20-S2E/w55rp20-s2e-an-spi-mode-en)
+- [How to use Config-tool](../Config-tool-Guide-en.md)
+- [How to use Web config](../Web_Config_Guide_EN.md)
+- [How to use AT CMD](../command-manual-en.md)
+- [How to connect MQTT](../mqtt-connection-guide-en.md)
+- [How to connect SSL](../ssl-connection-guide-en.md)
+- [How to connect Modbus](../modbus-connection-guide-en.md)
+- [How to upload/update FW](../firmware-update-guide-en.md)
+- [How to do factory reset](../factory-rst-guide-en.md)
+- [How to write MAC Address](../mac_address-write-guide-en.md)
+- How to design hardware: <a href="/img/products/wiz-ip20/WIZ-IP20_Datasheet_V1.0.pdf" target="_blank">Datasheet</a>, <a href="/img/products/wiz-ip20/ip20-io/WIZIP20-io_reference_schematic.pdf" target="_blank">WIZ-IP20-IO reference schematic</a>
+
 ---
 
 ## Hardware Resources

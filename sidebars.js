@@ -1907,6 +1907,27 @@ module.exports = {
 								items: [
 									{
 										type: 'category',
+										label: 'Setup & Configuration',
+										items: [
+											'Product/Modules/Serial-to-Ethernet-Module/WIZ-IP20/command-manual-en',
+											'Product/Modules/Serial-to-Ethernet-Module/WIZ-IP20/Config-tool-Guide-en',
+											'Product/Modules/Serial-to-Ethernet-Module/WIZ-IP20/Web_Config_Guide_EN',
+										],
+									},
+									{
+										type: 'category',
+										label: 'User Guides',
+										items: [
+											'Product/Modules/Serial-to-Ethernet-Module/WIZ-IP20/mqtt-connection-guide-en',
+											'Product/Modules/Serial-to-Ethernet-Module/WIZ-IP20/ssl-connection-guide-en',
+											'Product/Modules/Serial-to-Ethernet-Module/WIZ-IP20/modbus-connection-guide-en',
+											'Product/Modules/Serial-to-Ethernet-Module/WIZ-IP20/factory-rst-guide-en',
+											'Product/Modules/Serial-to-Ethernet-Module/WIZ-IP20/mac_address-write-guide-en',
+										],
+									},
+									'Product/Modules/Serial-to-Ethernet-Module/WIZ-IP20/firmware-update-guide-en',
+									{
+										type: 'category',
 										label: 'Related modules', 
 										link: {type: 'generated-index', slug: '/Product/Modules/Serial-to-Ethernet-Module/WIZ-IP20/#related-modules'},
 										items: [

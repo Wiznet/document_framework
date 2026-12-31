@@ -27,7 +27,7 @@ slug: /Product/Modules/Serial-to-Ethernet-Module/WIZ-IP20
 
 
 
-  - With this product, it is possible to **easily add an Ethernet networking function to a device supporting UART/SPI interface**, the
+  - With this product, it is possible to **easily add an Ethernet networking function to a device supporting UART interface**, the
     devices can be controlled via an Ethernet network - Internet.
 
  
@@ -36,17 +36,17 @@ slug: /Product/Modules/Serial-to-Ethernet-Module/WIZ-IP20
 ## Features
 
 **The following key features are included with the WIZ-IP20 product.**
-  - 10/100Mbps Ethernet & Up to 921,600bps serial speed
-  - Easy to add Ethernet networking function through UART or SPI interface
+  - 10/100Mbps Ethernet & Up to 8Mbps serial speed (firmware v1.2.1 or later)
+  - Easy to add Ethernet networking function through UART interface
         of any device / MCU
   - Support **RS-232C** and **RS-422/485** if an external circuit is configured.
-  - Status pins: PHY link status / TCP connection status / Run status
+  - RJ45 LED pins: ACT (data status) / LINK (connection status)
   - Support multiple protocols
     - TCP Server
     - TCP Client
     - SSL TCP Client
     - TCP Mixed
-    - Modbus RTU/ASCII (available only in TCP Server mode)
+    - Modbus RTU/ASCII (available only in TCP Server or UDP mode)
     - UDP (multicast supported)
     - MQTT Client
     - MQTTS Client
@@ -57,8 +57,7 @@ slug: /Product/Modules/Serial-to-Ethernet-Module/WIZ-IP20
     - External device OTA
   - Support serial data packing
   - Support TCP connection password
-  - Configuration is possible via serial AT commands or via Configuration tool
-  - Separate Data UART and Debug UART port
+  - Configuration is possible via serial AT commands, Configuration tool or web page
   - Unique **MAC Address** (WIZnet OUI)
 
 ---
@@ -89,12 +88,12 @@ Top View
 | P9 | GND | Power Ground | Module power ground |
 | P10 | RTS | Serial Port | 3.3V TTL serial port RTS pin |
 | P11 | VCC | Positive Power Supply Pin | Module power supply positive, default DC 3.3V |
-| P12 | BOOT | BOOT | BOOT pin for enter BOOT |
+| P12 | BOOT | BOOT | Low at power-on or reset: USB boot mode for firmware upload. High or open: normal operation |
 | P13 | LINK | RJ45_LED Control Pin | RJ45 Interface connection status LED control. |
-| L1 | D1- | RJ45_LED | The negative pole of the RJ45 interface connection status LED is defaultly connected to the ACT pin |
-| L2 | D1+ | RJ45_LED | The positive pole of the RJ45 interface connection status LED is defaultly connected to 3.3V power supply. |
-| L3 | D2+ | RJ45_LED | The positive pole of the RJ45 interface data status LED is defaultly connected to the 3.3V power supply. |
-| L4 | D2- | RJ45_LED | The negative pole of the Ethernet port data status LED is defaultly connected to the LINK pin. |
+| L1 | D1- | RJ45_LED | The negative pole of the RJ45 interface data status LED is defaultly connected to the ACT pin |
+| L2 | D1+ | RJ45_LED | The positive pole of the RJ45 interface data status LED is defaultly connected to 3.3V power supply. |
+| L3 | D2+ | RJ45_LED | The positive pole of the RJ45 interface connection status LED is defaultly connected to the 3.3V power supply. |
+| L4 | D2- | RJ45_LED | The negative pole of the RJ45 interface connection status LED is defaultly connected to the LINK pin. |
 
 ### Operation Condition
 
@@ -106,26 +105,24 @@ Top View
 
 ## Documentation
 
-This section provides key documentation, including user manuals and datasheets, to help you understand product features, specifications, and usage.
+This section provides key documentation to help you understand product features, specifications, and usage.
 
-- <a href="/img/products/wiz-ip20/WIZ-IP20_User_Manual_V1.0_20250925.pdf" target="_blank">WIZ-IP20 User Manual_V1.0</a>
 - <a href="/img/products/wiz-ip20/WIZ-IP20_Datasheet_V1.0.pdf" target="_blank">WIZ-IP20 Datasheet_V1.0</a>
 
 ---
 
 ## Manuals
-- [How to use Config-tool](https://docs.wiznet.io/Product/Chip/MCU/Pre-programmed-MCU/W55RP20-S2E/command-manual-en)
-- [How to use Web config](https://docs.wiznet.io/Product/Chip/MCU/Pre-programmed-MCU/W55RP20-S2E/Web_Config_Guide_EN)
-- [How to use AT CMD](https://docs.wiznet.io/Product/Chip/MCU/Pre-programmed-MCU/W55RP20-S2E/command-manual-en)
-- [How to connect MQTT](https://docs.wiznet.io/Product/Chip/MCU/Pre-programmed-MCU/W55RP20-S2E/mqtt-connection-guide-en)
-- [How to connet SSL](https://docs.wiznet.io/Product/Chip/MCU/Pre-programmed-MCU/W55RP20-S2E/ssl-connection-guide-en)
-- [How to connet Modbus](https://docs.wiznet.io/Product/Chip/MCU/Pre-programmed-MCU/W55RP20-S2E/modbus-connection-guide-en)
-- [How to upload/update FW](https://docs.wiznet.io/Product/Chip/MCU/Pre-programmed-MCU/W55RP20-S2E/firmware-update-guide-en)
-- [How to do factory reset](https://docs.wiznet.io/Product/Chip/MCU/Pre-programmed-MCU/W55RP20-S2E/factory-rst-guide-en)
-- [How to write MAC Address](https://docs.wiznet.io/Product/Chip/MCU/Pre-programmed-MCU/W55RP20-S2E/mac_address-write-guide-en)
-- [How to design hardware](https://docs.wiznet.io/Product/Chip/MCU/Pre-programmed-MCU/W55RP20-S2E/hw-design-guide-en)
-- [How to use SPI Mode](https://docs.wiznet.io/Product/Chip/MCU/Pre-programmed-MCU/W55RP20-S2E/w55rp20-s2e-an-spi-mode-en)
-  
+- [How to use Config-tool](./Config-tool-Guide-en.md)
+- [How to use Web config](./Web_Config_Guide_EN.md)
+- [How to use AT CMD](./command-manual-en.md)
+- [How to connect MQTT](./mqtt-connection-guide-en.md)
+- [How to connect SSL](./ssl-connection-guide-en.md)
+- [How to connect Modbus](./modbus-connection-guide-en.md)
+- [How to upload/update FW](./firmware-update-guide-en.md)
+- [How to do factory reset](./factory-rst-guide-en.md)
+- [How to write MAC Address](./mac_address-write-guide-en.md)
+- How to design hardware: <a href="/img/products/wiz-ip20/WIZ-IP20_Datasheet_V1.0.pdf" target="_blank">Datasheet</a>, <a href="/img/products/wiz-ip20/ip20-io/WIZIP20-io_reference_schematic.pdf" target="_blank">WIZ-IP20-IO reference schematic</a>
+
 ---
 
 ## Hardware Resources
@@ -134,7 +131,7 @@ This section provides essential hardware resources, including schematics, 3D mod
 
 | Title | Description | Download | Notes |
 |-------|-------------|----------|-------|
-| Schematic | Circuit diagram for hardware design reference | ![download](/img/products/w5500/w5500_evb/icons/download.png)[download](/img/products/wiz-ip51s/WIZ_IP32_series_reference_schematic_v1.0.pdf) | - |
+| Schematic | Circuit diagram for hardware design reference | ![download](/img/products/w5500/w5500_evb/icons/download.png)[download](/img/products/wiz-ip20/ip20-io/WIZIP20-io_reference_schematic.pdf) | WIZ-IP20-IO board |
 | 3D File | 3D model for mechanical design and visualization | ![download](/img/products/w5500/w5500_evb/icons/download.png) [Step](/img/products/3d-step-files/WIZ-IPxx.step) | ::: |
 | IP20-SCH| 	Schematic symbol library for Altium Designer |![download](/img/products/w5500/w5500_evb/icons/download.png)[download](/img/products/wiz-ip20/IP20.SchLib)|    |  |
 | IP20-PCB |PCB footprint library for Altium Designer |![download](/img/products/w5500/w5500_evb/icons/download.png) [download](/img/products/wiz-ip20/IP20.PcbLib)|  |
